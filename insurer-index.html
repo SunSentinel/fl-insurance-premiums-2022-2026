@@ -18,8 +18,6 @@
     --border-warm: #dcd8ce;
     --highlight: #C8102E;
     --highlight-dark: #8E0B20;
-    --condo-accent: #1D5C63;
-    --condo-accent-dark: #0F373B;
 }
 
 * {
@@ -127,16 +125,8 @@ body {
 
 .policy-btn.active {
     background: var(--doc-bg);
-    color: #000000;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
-}
-
-.policy-btn[data-type="homes"].active {
     color: var(--highlight-dark);
-}
-
-.policy-btn[data-type="condos"].active {
-    color: var(--condo-accent-dark);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
 }
 
 .policy-btn svg {
@@ -223,9 +213,6 @@ body {
     transition: border-top-color 0.2s ease;
 }
 
-.document-box.condos-mode {
-    border-top-color: var(--condo-accent);
-}
 
 /* Card Header Bar */
 .card-header {
@@ -355,10 +342,6 @@ body {
     border-bottom-color: var(--highlight);
 }
 
-.document-box.condos-mode .data-table thead th.sorted {
-    color: var(--condo-accent-dark);
-    border-bottom-color: var(--condo-accent);
-}
 
 .sort-arrow {
     display: inline-block;
@@ -389,9 +372,6 @@ body {
     background-color: #FFF3F4;
 }
 
-.document-box.condos-mode .data-table tbody tr.row-selected {
-    background-color: #EEF7F7;
-}
 
 .data-table td {
     padding: 9px 8px;
@@ -469,9 +449,6 @@ body {
     border-radius: 2px;
 }
 
-.document-box.condos-mode .inspector-card {
-    border-left-color: var(--condo-accent);
-}
 
 .inspector-card.open {
     display: block;
@@ -524,14 +501,10 @@ body {
     border-radius: 2px;
 }
 
-.inspector-panel.active-panel-homes {
+.inspector-panel.active-panel-homes,
+.inspector-panel.active-panel-condos {
     border-color: var(--highlight);
     background: #FFFDFD;
-}
-
-.inspector-panel.active-panel-condos {
-    border-color: var(--condo-accent);
-    background: #FAFEFE;
 }
 
 .inspector-panel-title {
@@ -2053,7 +2026,6 @@ window.FL_INSURER_DATA = {
         const totalCount = list.length;
         const q = state.searchQuery.trim().toLowerCase();
 
-        cardBox.classList.toggle("condos-mode", state.policyType === "condos");
         cardTitle.textContent = state.policyType === "homes"
             ? "Average single-family home premiums by insurer"
             : "Average condo unit premiums by insurer";
