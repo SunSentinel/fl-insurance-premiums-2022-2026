@@ -1,0 +1,2192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insurance premium changes, 2022-25</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+    <style>
+/* Styles aligned with South Florida Sun Sentinel / Orlando Sentinel property insurance series */
+:root {
+    --text-color: #333333;
+    --note-color: #777777;
+    --bg-color: #F4F1EA;
+    --doc-bg: #ffffff;
+    --doc-border: #e0e0e0;
+    --border-warm: #dcd8ce;
+    --highlight: #C8102E;
+    --highlight-dark: #8E0B20;
+    --condo-accent: #1D5C63;
+    --condo-accent-dark: #0F373B;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    font-family: 'Archivo', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    padding: 20px 16px 24px 16px;
+}
+
+.graphic-container {
+    max-width: 700px;
+    margin: 0 auto;
+    background-color: var(--bg-color);
+}
+
+.headline {
+    font-family: 'Archivo', sans-serif;
+    font-size: 26px;
+    font-weight: 900;
+    color: #000000;
+    margin: 0 0 14px 0;
+    line-height: 1.2;
+}
+
+.intro {
+    font-family: 'Archivo', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    font-weight: 400;
+    color: var(--text-color);
+    letter-spacing: -0.01em;
+    margin: 0 0 22px 0;
+}
+
+/* Controls & Toggles */
+.controls-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.control-group-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #555555;
+    margin-bottom: 6px;
+    display: block;
+}
+
+/* Policy Type Toggle (Single-family homes vs. Condo units) */
+.policy-toggle {
+    display: inline-flex;
+    background: #E7E2D8;
+    padding: 3px;
+    border-radius: 3px;
+    border: 1px solid #d4cfc3;
+}
+
+.policy-btn {
+    font-family: 'Archivo', sans-serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #444444;
+    background: transparent;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 2px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    white-space: nowrap;
+}
+
+.policy-btn:hover {
+    color: #000000;
+}
+
+.policy-btn.active {
+    background: var(--doc-bg);
+    color: #000000;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.policy-btn[data-type="homes"].active {
+    color: var(--highlight-dark);
+}
+
+.policy-btn[data-type="condos"].active {
+    color: var(--condo-accent-dark);
+}
+
+.policy-btn svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+.count-badge {
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(0, 0, 0, 0.07);
+    color: inherit;
+    padding: 1px 6px;
+    border-radius: 10px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Search / Filter Input */
+.search-wrapper {
+    position: relative;
+    flex: 1 1 230px;
+    max-width: 285px;
+}
+
+.search-input {
+    width: 100%;
+    font-family: 'Archivo', sans-serif;
+    font-size: 14px;
+    color: #222222;
+    background-color: var(--doc-bg);
+    border: 1px solid #cfcac0;
+    border-radius: 2px;
+    padding: 8.5px 30px 8.5px 30px;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.search-input:focus {
+    border-color: #222222;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.06);
+}
+
+.search-icon {
+    position: absolute;
+    left: 9px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 14px;
+    height: 14px;
+    color: #777777;
+    pointer-events: none;
+}
+
+.search-clear {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #777777;
+    font-size: 16px;
+    line-height: 1;
+    padding: 4px;
+    cursor: pointer;
+    display: none;
+}
+
+.search-clear.visible {
+    display: block;
+}
+
+/* Main Document Card (matches county-index.html & reference index.html) */
+.document-box {
+    background-color: var(--doc-bg);
+    border: 1px solid var(--doc-border);
+    border-top: 3px solid var(--highlight);
+    box-shadow: 3px 5px 15px rgba(0, 0, 0, 0.08);
+    padding: 18px 20px 20px 20px;
+    margin-bottom: 18px;
+    border-radius: 2px;
+    position: relative;
+    transition: border-top-color 0.2s ease;
+}
+
+.document-box.condos-mode {
+    border-top-color: var(--condo-accent);
+}
+
+/* Card Header Bar */
+.card-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding-bottom: 11px;
+    border-bottom: 1px solid #efede8;
+}
+
+.card-title {
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #111111;
+    margin: 0;
+}
+
+.pill-key {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11.5px;
+    color: #555555;
+}
+
+.pill-sample {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    display: inline-block;
+}
+
+.swatch-up {
+    background: #FDE2E4;
+    border: 1px solid #E5989B;
+}
+
+.swatch-down {
+    background: #DCF2EE;
+    border: 1px solid #7CC4B8;
+}
+
+/* Table Meta & Scroll Container */
+.table-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    color: var(--note-color);
+    margin-bottom: 10px;
+}
+
+.table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    max-height: 540px;
+    overflow-y: auto;
+    border: 1px solid #e6e2d8;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    background: #ffffff;
+    font-variant-numeric: tabular-nums;
+}
+
+.data-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: #F4F1EA;
+    color: #111111;
+    font-weight: 700;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 10px 8px;
+    border-bottom: 2px solid #cfcac0;
+    text-align: right;
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+    transition: background-color 0.12s ease;
+    vertical-align: bottom;
+}
+
+.data-table thead th:first-child {
+    text-align: left;
+    padding-left: 10px;
+}
+
+.data-table thead th:last-child {
+    padding-right: 10px;
+}
+
+.th-sub {
+    display: block;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #777777;
+    margin-bottom: 2px;
+}
+
+.data-table thead th:hover {
+    background: #EAE5DA;
+}
+
+.data-table thead th.sorted {
+    color: var(--highlight-dark);
+    background: #EFEAE0;
+    border-bottom-color: var(--highlight);
+}
+
+.document-box.condos-mode .data-table thead th.sorted {
+    color: var(--condo-accent-dark);
+    border-bottom-color: var(--condo-accent);
+}
+
+.sort-arrow {
+    display: inline-block;
+    margin-left: 3px;
+    font-size: 10px;
+    opacity: 0.35;
+}
+
+.data-table thead th.sorted .sort-arrow {
+    opacity: 1;
+}
+
+.data-table tbody tr {
+    border-bottom: 1px solid #efede8;
+    cursor: pointer;
+    transition: background-color 0.1s ease;
+}
+
+.data-table tbody tr:nth-child(even) {
+    background-color: #FCFBF9;
+}
+
+.data-table tbody tr:hover {
+    background-color: #F4F1EA;
+}
+
+.data-table tbody tr.row-selected {
+    background-color: #FFF3F4;
+}
+
+.document-box.condos-mode .data-table tbody tr.row-selected {
+    background-color: #EEF7F7;
+}
+
+.data-table td {
+    padding: 9px 8px;
+    text-align: right;
+    color: #222222;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.data-table td:first-child {
+    text-align: left;
+    font-weight: 700;
+    color: #000000;
+    white-space: normal;
+    min-width: 180px;
+    max-width: 265px;
+    line-height: 1.3;
+    padding-left: 10px;
+}
+
+.data-table td:last-child {
+    padding-right: 10px;
+}
+
+.val-na {
+    color: #999999;
+    font-weight: 400;
+}
+
+.chg-pill {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 2px;
+    font-weight: 700;
+    min-width: 58px;
+    text-align: right;
+}
+
+.chg-up {
+    background-color: #FDE8EA;
+    color: #980B22;
+}
+
+.chg-up-high {
+    background-color: #F9C6CB;
+    color: #6E0516;
+}
+
+.chg-down {
+    background-color: #DFF2EF;
+    color: #0F5248;
+}
+
+.chg-flat {
+    background-color: #EFECE6;
+    color: #444444;
+}
+
+.empty-state {
+    padding: 28px 16px;
+    text-align: center !important;
+    color: var(--note-color) !important;
+    font-weight: 400 !important;
+    font-size: 14px;
+}
+
+/* Tap / Click Insurer Cross-Comparison Card */
+.inspector-card {
+    display: none;
+    margin-top: 14px;
+    background-color: #FAF8F4;
+    border: 1px solid #dcd8ce;
+    border-left: 4px solid var(--highlight);
+    padding: 12px 14px;
+    border-radius: 2px;
+}
+
+.document-box.condos-mode .inspector-card {
+    border-left-color: var(--condo-accent);
+}
+
+.inspector-card.open {
+    display: block;
+}
+
+.inspector-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.inspector-title {
+    font-size: 14.5px;
+    font-weight: 900;
+    color: #000000;
+    margin: 0;
+    line-height: 1.25;
+}
+
+.inspector-close {
+    background: none;
+    border: 1px solid #ccc;
+    border-radius: 2px;
+    font-family: 'Archivo', sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #444;
+    padding: 3px 8px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.inspector-close:hover {
+    background: #eee;
+    color: #000;
+}
+
+.inspector-compare {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.inspector-panel {
+    background: #ffffff;
+    border: 1px solid #e6e2d8;
+    padding: 9px 11px;
+    border-radius: 2px;
+}
+
+.inspector-panel.active-panel-homes {
+    border-color: var(--highlight);
+    background: #FFFDFD;
+}
+
+.inspector-panel.active-panel-condos {
+    border-color: var(--condo-accent);
+    background: #FAFEFE;
+}
+
+.inspector-panel-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #444444;
+    margin: 0 0 6px 0;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #f0ede6;
+}
+
+.inspector-kv {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    row-gap: 3px;
+    column-gap: 8px;
+    font-size: 12.5px;
+    font-variant-numeric: tabular-nums;
+}
+
+.inspector-kv span:nth-child(odd) {
+    color: #666666;
+}
+
+.inspector-kv span:nth-child(even) {
+    font-weight: 700;
+    color: #111111;
+    text-align: right;
+}
+
+.inspector-none {
+    font-size: 12px;
+    color: #888888;
+    font-style: italic;
+    margin: 4px 0 0 0;
+}
+
+/* Datawrapper-style Notes, Source & Credit Footer */
+.dw-footer-wrap {
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px solid #eae7e0;
+    font-family: 'Archivo', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-style: normal;
+    font-weight: 400;
+}
+
+.dw-note {
+    font-size: 12px;
+    line-height: 1.42;
+    color: #656565;
+    margin: 0 0 6px 0;
+}
+
+.dw-footer-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 6px;
+    font-size: 11.5px;
+    line-height: 1.42;
+    color: #656565;
+}
+
+.dw-sep {
+    color: #888888;
+    user-select: none;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 620px) {
+    body {
+        padding: 14px 12px 18px 12px;
+    }
+
+    .headline {
+        font-size: 22px;
+    }
+
+    .intro {
+        font-size: 15px;
+        margin-bottom: 18px;
+    }
+
+    .controls-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .policy-toggle {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        width: 100%;
+    }
+
+    .policy-btn {
+        justify-content: center;
+        padding: 8px 8px;
+        font-size: 12.5px;
+    }
+
+    .search-wrapper {
+        max-width: 100%;
+        flex: 1 1 100%;
+    }
+
+    .document-box {
+        padding: 14px 12px 16px 12px;
+    }
+
+    .data-table {
+        font-size: 12px;
+    }
+
+    .data-table td,
+    .data-table thead th {
+        padding: 8px 6px;
+    }
+
+    .data-table td:first-child {
+        min-width: 145px;
+        font-size: 12px;
+    }
+
+    .chg-pill {
+        min-width: 52px;
+        padding: 2px 4px;
+    }
+
+    .inspector-compare {
+        grid-template-columns: 1fr;
+    }
+}
+    </style>
+</head>
+<body>
+
+<div class="graphic-container">
+    <h1 class="headline">Insurance premium changes, 2022-25</h1>
+    <p class="intro">Reducing or stabilizing rising home insurance premiums was one of the goals cited of key tort reforms enacted by Florida’s Legislature in 2022 and 2023. Here’s how individual insurers’ average premiums for coverage of single-family homes and condo units changed since June 2022, when the state began requiring disclosure of key statewide insurance data. The column headed 2025-2026 shows changes since the overall state average peaked in October 2025.</p>
+
+    <!-- Interactive Controls -->
+    <div class="controls-bar">
+        <div class="controls-row">
+            <div class="control-group">
+                <span class="control-group-label">Select coverage type</span>
+                <div class="policy-toggle" role="tablist" aria-label="Toggle between single-family homes and condo units">
+                    <button type="button" class="policy-btn active" data-type="homes" role="tab" aria-selected="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"></path>
+                            <polyline points="9 21 9 13 15 13 15 21"></polyline>
+                        </svg>
+                        Single-family homes
+                        <span class="count-badge">92</span>
+                    </button>
+                    <button type="button" class="policy-btn" data-type="condos" role="tab" aria-selected="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="4" y="2" width="16" height="20" rx="1"></rect>
+                            <line x1="9" y1="6" x2="9.01" y2="6"></line>
+                            <line x1="15" y1="6" x2="15.01" y2="6"></line>
+                            <line x1="9" y1="10" x2="9.01" y2="10"></line>
+                            <line x1="15" y1="10" x2="15.01" y2="10"></line>
+                            <line x1="9" y1="14" x2="9.01" y2="14"></line>
+                            <line x1="15" y1="14" x2="15.01" y2="14"></line>
+                            <line x1="10" y1="22" x2="10" y2="18"></line>
+                            <line x1="14" y1="22" x2="14" y2="18"></line>
+                            <line x1="10" y1="18" x2="14" y2="18"></line>
+                        </svg>
+                        Condo units
+                        <span class="count-badge">64</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="search-wrapper">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="insurer-search" class="search-input" placeholder="Find a company (e.g., Citizens, USAA)…" autocomplete="off" aria-label="Search insurance companies">
+                <button type="button" id="search-clear" class="search-clear" aria-label="Clear company search">&times;</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Table Card -->
+    <div id="main-card" class="document-box">
+        <div class="card-header">
+            <h2 id="card-title" class="card-title">Average single-family home premiums by insurer</h2>
+            <div class="pill-key" aria-hidden="true">
+                <span class="pill-sample"><span class="swatch swatch-down"></span>Decrease</span>
+                <span class="pill-sample"><span class="swatch swatch-up"></span>Increase</span>
+            </div>
+        </div>
+
+        <div class="table-meta">
+            <span id="table-count">Showing all 92 insurers</span>
+            <span>Click column headers to sort &#8226; Tap a row to compare</span>
+        </div>
+
+        <div class="table-scroll">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th data-col="insurer" scope="col" class="sorted" aria-sort="ascending">
+                            <span class="th-sub">&nbsp;</span>
+                            Insurer <span class="sort-arrow">▲</span>
+                        </th>
+                        <th data-col="jun2022" scope="col" aria-sort="none">
+                            <span class="th-sub">Avg. premium</span>
+                            June 2022 <span class="sort-arrow">↕</span>
+                        </th>
+                        <th data-col="sep2026" scope="col" aria-sort="none">
+                            <span class="th-sub">Avg. premium</span>
+                            Sept. 2026 <span class="sort-arrow">↕</span>
+                        </th>
+                        <th data-col="chg2526" scope="col" aria-sort="none">
+                            <span class="th-sub">% change</span>
+                            2025-2026 <span class="sort-arrow">↕</span>
+                        </th>
+                        <th data-col="chg2226" scope="col" aria-sort="none">
+                            <span class="th-sub">% change</span>
+                            2022-2026 <span class="sort-arrow">↕</span>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody id="table-body"></tbody>
+            </table>
+        </div>
+
+        <!-- Tap / Click Insurer Side-by-Side Comparison Card -->
+        <div id="inspector-card" class="inspector-card" aria-live="polite">
+            <div class="inspector-header">
+                <h3 id="inspector-title" class="inspector-title">Insurer comparison</h3>
+                <button type="button" id="inspector-close" class="inspector-close">Clear</button>
+            </div>
+            <div id="inspector-compare" class="inspector-compare"></div>
+        </div>
+
+        <div class="dw-footer-wrap">
+            <p class="dw-note">NOTE: Figures reflect average annual premiums reported by Florida regulators. Dashes (—) indicate newer insurers without reported policies in earlier periods.</p>
+            <div class="dw-footer-meta">
+                <span class="dw-source">SOURCE: South Florida Sun Sentinel and Orlando Sentinel analysis of data released by the Florida Office of Insurance Regulation.</span>
+                <span class="dw-sep" aria-hidden="true">&#8226;</span>
+                <span class="dw-credit">David Schutz and Ron Hurtibise/South Florida Sun Sentinel</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://pym.nprapps.org/pym.v1.min.js"></script>
+<script>
+window.FL_INSURER_DATA = {
+  "homes": [
+    {
+      "insurer": "Ace Insurance Co. of the Midwest",
+      "jun2022": 12036,
+      "sep2026": 15109,
+      "chg2526": 6.9,
+      "chg2226": 25.5
+    },
+    {
+      "insurer": "Affiliated FM Insurance Co.",
+      "jun2022": 1346,
+      "sep2026": 4599,
+      "chg2526": 41.4,
+      "chg2226": 241.6
+    },
+    {
+      "insurer": "AIG Property Casualty Co.",
+      "jun2022": 24378,
+      "sep2026": 39739,
+      "chg2526": 0.8,
+      "chg2226": 63.0
+    },
+    {
+      "insurer": "American Family Connect Property & Casualty Insurance Co.",
+      "jun2022": 2022,
+      "sep2026": 3053,
+      "chg2526": -3.9,
+      "chg2226": 51.0
+    },
+    {
+      "insurer": "American Home Assurance Co.",
+      "jun2022": 32964,
+      "sep2026": 43523,
+      "chg2526": -43.7,
+      "chg2226": 32.0
+    },
+    {
+      "insurer": "American Integrity Insurance Co. of Florida",
+      "jun2022": 1977,
+      "sep2026": 2299,
+      "chg2526": 0.5,
+      "chg2226": 16.3
+    },
+    {
+      "insurer": "American Platinum Property and Casualty Insurance Co.",
+      "jun2022": 4883,
+      "sep2026": 4153,
+      "chg2526": -6.5,
+      "chg2226": -15.0
+    },
+    {
+      "insurer": "American Strategic Insurance Corp.",
+      "jun2022": 1174,
+      "sep2026": 2592,
+      "chg2526": 19.7,
+      "chg2226": 120.8
+    },
+    {
+      "insurer": "American Traditions Insurance Co.",
+      "jun2022": 1598,
+      "sep2026": 2284,
+      "chg2526": -2.8,
+      "chg2226": 42.9
+    },
+    {
+      "insurer": "Amica Mutual Insurance Co.",
+      "jun2022": 3352,
+      "sep2026": 5055,
+      "chg2526": 2.1,
+      "chg2226": 50.8
+    },
+    {
+      "insurer": "Apex Star Reciprocal Exchange",
+      "jun2022": null,
+      "sep2026": 3580,
+      "chg2526": 25.6,
+      "chg2226": null
+    },
+    {
+      "insurer": "Armed Forces Insurance Exchange",
+      "jun2022": 2877,
+      "sep2026": 5233,
+      "chg2526": 28.9,
+      "chg2226": 81.9
+    },
+    {
+      "insurer": "ASI Assurance Corp.",
+      "jun2022": 3192,
+      "sep2026": 5818,
+      "chg2526": -18.2,
+      "chg2226": 82.2
+    },
+    {
+      "insurer": "ASI Preferred Insurance Corp.",
+      "jun2022": 2094,
+      "sep2026": 2235,
+      "chg2526": -17.7,
+      "chg2226": 6.7
+    },
+    {
+      "insurer": "ASI Select Insurance Corp.",
+      "jun2022": null,
+      "sep2026": 1705,
+      "chg2526": 2.7,
+      "chg2226": null
+    },
+    {
+      "insurer": "Auto Club Insurance Co. of Florida",
+      "jun2022": 2436,
+      "sep2026": 3088,
+      "chg2526": -2.0,
+      "chg2226": 26.8
+    },
+    {
+      "insurer": "Berkley Insurance Co.",
+      "jun2022": 9313,
+      "sep2026": 17347,
+      "chg2526": 16.4,
+      "chg2226": 86.3
+    },
+    {
+      "insurer": "Castle Key Indemnity Co.",
+      "jun2022": 2300,
+      "sep2026": 4003,
+      "chg2526": -0.4,
+      "chg2226": 74.0
+    },
+    {
+      "insurer": "Castle Key Insurance Co.",
+      "jun2022": 2587,
+      "sep2026": 2978,
+      "chg2526": -2.0,
+      "chg2226": 15.1
+    },
+    {
+      "insurer": "Centauri Specialty Insurance Co.",
+      "jun2022": 2979,
+      "sep2026": 4378,
+      "chg2526": -2.6,
+      "chg2226": 47.0
+    },
+    {
+      "insurer": "Century-National Insurance Co.",
+      "jun2022": null,
+      "sep2026": 5591,
+      "chg2526": 35.7,
+      "chg2226": null
+    },
+    {
+      "insurer": "Citizens Property Insurance Corporation",
+      "jun2022": 3107,
+      "sep2026": 3188,
+      "chg2526": -3.8,
+      "chg2226": 2.6
+    },
+    {
+      "insurer": "Clear Blue Insurance Co.",
+      "jun2022": 5022,
+      "sep2026": 9491,
+      "chg2526": 89.1,
+      "chg2226": 89.0
+    },
+    {
+      "insurer": "Condo Owners Reciprocal Exchange",
+      "jun2022": null,
+      "sep2026": 3511,
+      "chg2526": null,
+      "chg2226": null
+    },
+    {
+      "insurer": "Cypress Property & Casualty Insurance Co.",
+      "jun2022": 2028,
+      "sep2026": 2885,
+      "chg2526": -12.5,
+      "chg2226": 42.3
+    },
+    {
+      "insurer": "Edison Insurance Co.",
+      "jun2022": 3478,
+      "sep2026": 4256,
+      "chg2526": -6.1,
+      "chg2226": 22.4
+    },
+    {
+      "insurer": "Farmers Casualty Insurance Co.",
+      "jun2022": 394,
+      "sep2026": 4587,
+      "chg2526": 5.3,
+      "chg2226": 1064.6
+    },
+    {
+      "insurer": "Federal Insurance Co.",
+      "jun2022": 11393,
+      "sep2026": 14224,
+      "chg2526": 4.4,
+      "chg2226": 24.8
+    },
+    {
+      "insurer": "First Floridian Auto and Home Insurance Co.",
+      "jun2022": 1828,
+      "sep2026": 3648,
+      "chg2526": 5.8,
+      "chg2226": 99.6
+    },
+    {
+      "insurer": "First Liberty Insurance Corporation (The)",
+      "jun2022": 2353,
+      "sep2026": 3527,
+      "chg2526": -16.2,
+      "chg2226": 49.9
+    },
+    {
+      "insurer": "First Protective Insurance Co.",
+      "jun2022": 2814,
+      "sep2026": 3190,
+      "chg2526": -8.9,
+      "chg2226": 13.3
+    },
+    {
+      "insurer": "Florida Family Home Insurance Co.",
+      "jun2022": 2226,
+      "sep2026": 3289,
+      "chg2526": 1.9,
+      "chg2226": 47.8
+    },
+    {
+      "insurer": "Florida Family Insurance Co.",
+      "jun2022": 2397,
+      "sep2026": 2437,
+      "chg2526": 1.2,
+      "chg2226": 1.7
+    },
+    {
+      "insurer": "Florida Farm Bureau Casualty Insurance Co.",
+      "jun2022": 2049,
+      "sep2026": 3300,
+      "chg2526": -1.2,
+      "chg2226": 61.0
+    },
+    {
+      "insurer": "Florida Farm Bureau General Insurance Co.",
+      "jun2022": 2615,
+      "sep2026": 5425,
+      "chg2526": 4.1,
+      "chg2226": 107.5
+    },
+    {
+      "insurer": "Florida Peninsula Insurance Co.",
+      "jun2022": 3979,
+      "sep2026": 4306,
+      "chg2526": -4.0,
+      "chg2226": 8.2
+    },
+    {
+      "insurer": "Frontline Insurance Reciprocal Exchange",
+      "jun2022": null,
+      "sep2026": 3264,
+      "chg2526": null,
+      "chg2226": null
+    },
+    {
+      "insurer": "Garrison Property and Casualty Insurance Co.",
+      "jun2022": 2869,
+      "sep2026": 4311,
+      "chg2526": 0.6,
+      "chg2226": 50.3
+    },
+    {
+      "insurer": "Great Northern Insurance Co.",
+      "jun2022": 26628,
+      "sep2026": 27133,
+      "chg2526": -10.4,
+      "chg2226": 1.9
+    },
+    {
+      "insurer": "Hartford Casualty Insurance Co.",
+      "jun2022": 1813,
+      "sep2026": 2577,
+      "chg2526": 3.6,
+      "chg2226": 42.2
+    },
+    {
+      "insurer": "Hartford Fire Insurance Co.",
+      "jun2022": 1618,
+      "sep2026": 2297,
+      "chg2526": 5.2,
+      "chg2226": 42.0
+    },
+    {
+      "insurer": "Hartford Insurance Co. of the Midwest",
+      "jun2022": 2531,
+      "sep2026": 4515,
+      "chg2526": 5.7,
+      "chg2226": 78.4
+    },
+    {
+      "insurer": "Hartford Underwriters Insurance Co.",
+      "jun2022": 2979,
+      "sep2026": 3818,
+      "chg2526": 2.4,
+      "chg2226": 28.2
+    },
+    {
+      "insurer": "Heritage Property & Casualty Insurance Co.",
+      "jun2022": 2513,
+      "sep2026": 3909,
+      "chg2526": -1.6,
+      "chg2226": 55.6
+    },
+    {
+      "insurer": "Homeowners Choice Property & Casualty Insurance Co., Inc.",
+      "jun2022": 3717,
+      "sep2026": 5165,
+      "chg2526": 0.1,
+      "chg2226": 39.0
+    },
+    {
+      "insurer": "Homesite Insurance Co.",
+      "jun2022": 2312,
+      "sep2026": 2964,
+      "chg2526": -1.6,
+      "chg2226": 28.2
+    },
+    {
+      "insurer": "Kin Interinsurance Network",
+      "jun2022": 2099,
+      "sep2026": 3220,
+      "chg2526": -2.7,
+      "chg2226": 53.4
+    },
+    {
+      "insurer": "Liberty Mutual Fire Insurance Co.",
+      "jun2022": 2576,
+      "sep2026": 3772,
+      "chg2526": -12.7,
+      "chg2226": 46.4
+    },
+    {
+      "insurer": "Loggerhead Reciprocal Interinsurance Exchange",
+      "jun2022": null,
+      "sep2026": 3187,
+      "chg2526": -0.9,
+      "chg2226": null
+    },
+    {
+      "insurer": "Manatee Insurance Exchange",
+      "jun2022": null,
+      "sep2026": 4216,
+      "chg2526": 4.7,
+      "chg2226": null
+    },
+    {
+      "insurer": "Mangrove Property Insurance Co.",
+      "jun2022": null,
+      "sep2026": 3586,
+      "chg2526": 0.4,
+      "chg2226": null
+    },
+    {
+      "insurer": "Monarch National Insurance Co.",
+      "jun2022": 3492,
+      "sep2026": 3940,
+      "chg2526": 0.0,
+      "chg2226": 12.8
+    },
+    {
+      "insurer": "Nationwide Mutual Insurance Co.",
+      "jun2022": 2434,
+      "sep2026": 3444,
+      "chg2526": 13.3,
+      "chg2226": 41.5
+    },
+    {
+      "insurer": "Nationwide Property and Casualty Insurance Co.",
+      "jun2022": 1652,
+      "sep2026": 2911,
+      "chg2526": 13.7,
+      "chg2226": 76.2
+    },
+    {
+      "insurer": "Olympus Insurance Co.",
+      "jun2022": 3116,
+      "sep2026": 5597,
+      "chg2526": 0.1,
+      "chg2226": 79.6
+    },
+    {
+      "insurer": "Orange Insurance Exchange",
+      "jun2022": null,
+      "sep2026": 3052,
+      "chg2526": -6.9,
+      "chg2226": null
+    },
+    {
+      "insurer": "Ovation Home Insurance Exchange",
+      "jun2022": null,
+      "sep2026": 3487,
+      "chg2526": -2.4,
+      "chg2226": null
+    },
+    {
+      "insurer": "Pacific Indemnity Co.",
+      "jun2022": 18502,
+      "sep2026": 20525,
+      "chg2526": 4.8,
+      "chg2226": 10.9
+    },
+    {
+      "insurer": "Patriot Select Property and Casualty Insurance Co.",
+      "jun2022": null,
+      "sep2026": 3425,
+      "chg2526": -0.9,
+      "chg2226": null
+    },
+    {
+      "insurer": "People's Trust Insurance Co.",
+      "jun2022": 2577,
+      "sep2026": 2968,
+      "chg2526": -11.4,
+      "chg2226": 15.2
+    },
+    {
+      "insurer": "Praxis Reciprocal Exchange",
+      "jun2022": null,
+      "sep2026": 3973,
+      "chg2526": null,
+      "chg2226": null
+    },
+    {
+      "insurer": "Privilege Underwriters Reciprocal Exchange",
+      "jun2022": 18406,
+      "sep2026": 32396,
+      "chg2526": 0.8,
+      "chg2226": 76.0
+    },
+    {
+      "insurer": "Safe Harbor Insurance Co.",
+      "jun2022": 2077,
+      "sep2026": 2602,
+      "chg2526": -5.2,
+      "chg2226": 25.3
+    },
+    {
+      "insurer": "Safepoint Insurance Co.",
+      "jun2022": 3121,
+      "sep2026": 3952,
+      "chg2526": 2.1,
+      "chg2226": 26.6
+    },
+    {
+      "insurer": "Safeport Insurance Co.",
+      "jun2022": 1967,
+      "sep2026": 2937,
+      "chg2526": 14.1,
+      "chg2226": 49.3
+    },
+    {
+      "insurer": "Security First Insurance Co.",
+      "jun2022": 2774,
+      "sep2026": 3699,
+      "chg2526": -8.3,
+      "chg2226": 33.3
+    },
+    {
+      "insurer": "Slide Insurance Co.",
+      "jun2022": 3548,
+      "sep2026": 4059,
+      "chg2526": -2.1,
+      "chg2226": 14.4
+    },
+    {
+      "insurer": "Southern Oak Insurance Co.",
+      "jun2022": 1966,
+      "sep2026": 2854,
+      "chg2526": -2.1,
+      "chg2226": 45.2
+    },
+    {
+      "insurer": "Southern-Owners Insurance Co.",
+      "jun2022": 1770,
+      "sep2026": 3474,
+      "chg2526": 14.4,
+      "chg2226": 96.3
+    },
+    {
+      "insurer": "Spinnaker Insurance Co.",
+      "jun2022": 1008,
+      "sep2026": 1709,
+      "chg2526": 1.7,
+      "chg2226": 69.6
+    },
+    {
+      "insurer": "Stand Insurance Exchange",
+      "jun2022": null,
+      "sep2026": 4429,
+      "chg2526": null,
+      "chg2226": null
+    },
+    {
+      "insurer": "State Farm Florida Insurance Co.",
+      "jun2022": 2190,
+      "sep2026": 2830,
+      "chg2526": -0.4,
+      "chg2226": 29.2
+    },
+    {
+      "insurer": "State National Insurance Co. Inc.",
+      "jun2022": 2580,
+      "sep2026": 7746,
+      "chg2526": 0.0,
+      "chg2226": 200.2
+    },
+    {
+      "insurer": "Stillwater Property and Casualty Insurance Co.",
+      "jun2022": 1415,
+      "sep2026": 1411,
+      "chg2526": -2.1,
+      "chg2226": -0.2
+    },
+    {
+      "insurer": "Sypher Insurance Exchange",
+      "jun2022": null,
+      "sep2026": 2462,
+      "chg2526": null,
+      "chg2226": null
+    },
+    {
+      "insurer": "Tailrow Insurance Exchange",
+      "jun2022": null,
+      "sep2026": 3587,
+      "chg2526": -2.9,
+      "chg2226": null
+    },
+    {
+      "insurer": "The Cincinnati Insurance Co.",
+      "jun2022": 9093,
+      "sep2026": 17725,
+      "chg2526": 3.4,
+      "chg2226": 94.9
+    },
+    {
+      "insurer": "Tower Hill Insurance Exchange",
+      "jun2022": 3299,
+      "sep2026": 3792,
+      "chg2526": -5.0,
+      "chg2226": 14.9
+    },
+    {
+      "insurer": "Trident Reciprocal Exchange",
+      "jun2022": null,
+      "sep2026": 3620,
+      "chg2526": -20.5,
+      "chg2226": null
+    },
+    {
+      "insurer": "Truck Insurance Exchange",
+      "jun2022": 1566,
+      "sep2026": 2588,
+      "chg2526": 5.5,
+      "chg2226": 65.3
+    },
+    {
+      "insurer": "Trusted Resource Underwriters Exchange",
+      "jun2022": 6097,
+      "sep2026": 3140,
+      "chg2526": -16.2,
+      "chg2226": -48.5
+    },
+    {
+      "insurer": "Twin City Fire Insurance Co.",
+      "jun2022": 1954,
+      "sep2026": 2905,
+      "chg2526": 12.2,
+      "chg2226": 48.7
+    },
+    {
+      "insurer": "Typtap Insurance Co.",
+      "jun2022": 4079,
+      "sep2026": 5652,
+      "chg2526": 1.8,
+      "chg2226": 38.6
+    },
+    {
+      "insurer": "United Services Automobile Association",
+      "jun2022": 2907,
+      "sep2026": 4182,
+      "chg2526": 2.2,
+      "chg2226": 43.9
+    },
+    {
+      "insurer": "Universal North America/One Alliance North America",
+      "jun2022": 2011,
+      "sep2026": 3313,
+      "chg2526": -2.4,
+      "chg2226": 64.7
+    },
+    {
+      "insurer": "Universal Property & Casualty Insurance Co.",
+      "jun2022": 3270,
+      "sep2026": 4290,
+      "chg2526": -7.2,
+      "chg2226": 31.2
+    },
+    {
+      "insurer": "US Coastal Property & Casualty Insurance Co.",
+      "jun2022": 1921,
+      "sep2026": 2600,
+      "chg2526": -9.8,
+      "chg2226": 35.3
+    },
+    {
+      "insurer": "USAA Casualty Insurance Co.",
+      "jun2022": 3474,
+      "sep2026": 4738,
+      "chg2526": 1.3,
+      "chg2226": 36.4
+    },
+    {
+      "insurer": "USAA General Indemnity Co.",
+      "jun2022": 2518,
+      "sep2026": 3589,
+      "chg2526": 0.6,
+      "chg2226": 42.5
+    },
+    {
+      "insurer": "Vault Reciprocal Exchange",
+      "jun2022": 14975,
+      "sep2026": 21970,
+      "chg2526": -10.9,
+      "chg2226": 46.7
+    },
+    {
+      "insurer": "Viceroy Preferred Insurance Co.",
+      "jun2022": null,
+      "sep2026": 2661,
+      "chg2526": null,
+      "chg2226": null
+    },
+    {
+      "insurer": "Vyrd Insurance Co.",
+      "jun2022": 1612,
+      "sep2026": 4421,
+      "chg2526": 2.1,
+      "chg2226": 174.2
+    }
+  ],
+  "condos": [
+    {
+      "insurer": "Ace Insurance Co. of the Midwest",
+      "jun2022": 6822,
+      "sep2026": 13162,
+      "chg2526": 4.2,
+      "chg2226": 93.0
+    },
+    {
+      "insurer": "Affiliated FM Insurance Co.",
+      "jun2022": 494,
+      "sep2026": 1725,
+      "chg2526": 52.7,
+      "chg2226": 249.0
+    },
+    {
+      "insurer": "AIG Property Casualty Co.",
+      "jun2022": 7324,
+      "sep2026": 9861,
+      "chg2526": 5.7,
+      "chg2226": 35.0
+    },
+    {
+      "insurer": "American Home Assurance Co.",
+      "jun2022": 8802,
+      "sep2026": 9272,
+      "chg2526": -40.4,
+      "chg2226": 5.0
+    },
+    {
+      "insurer": "American Integrity Insurance Co. of Florida",
+      "jun2022": 1437,
+      "sep2026": 1586,
+      "chg2526": -9.2,
+      "chg2226": 10.4
+    },
+    {
+      "insurer": "American Platinum Property and Casualty Insurance Co.",
+      "jun2022": 1056,
+      "sep2026": 1214,
+      "chg2526": 4.1,
+      "chg2226": 15.0
+    },
+    {
+      "insurer": "American Strategic Insurance Corp.",
+      "jun2022": 731,
+      "sep2026": 1073,
+      "chg2526": 8.7,
+      "chg2226": 47.0
+    },
+    {
+      "insurer": "American Traditions Insurance Co.",
+      "jun2022": 774,
+      "sep2026": 1023,
+      "chg2526": 1.6,
+      "chg2226": 32.1
+    },
+    {
+      "insurer": "Amica Mutual Insurance Co.",
+      "jun2022": 1497,
+      "sep2026": 1766,
+      "chg2526": -2.0,
+      "chg2226": 18.0
+    },
+    {
+      "insurer": "ASI Assurance Corp.",
+      "jun2022": 1865,
+      "sep2026": 2570,
+      "chg2526": 3.2,
+      "chg2226": 37.8
+    },
+    {
+      "insurer": "ASI Preferred Insurance Corp.",
+      "jun2022": 1174,
+      "sep2026": 1795,
+      "chg2526": 3.3,
+      "chg2226": 52.9
+    },
+    {
+      "insurer": "Auto Club Insurance Co. of Florida",
+      "jun2022": 1213,
+      "sep2026": 1087,
+      "chg2526": -2.9,
+      "chg2226": -10.4
+    },
+    {
+      "insurer": "Berkley Insurance Co.",
+      "jun2022": 4896,
+      "sep2026": 7898,
+      "chg2526": 2.3,
+      "chg2226": 61.0
+    },
+    {
+      "insurer": "Castle Key Indemnity Co.",
+      "jun2022": 1179,
+      "sep2026": 2069,
+      "chg2526": -4.8,
+      "chg2226": 75.6
+    },
+    {
+      "insurer": "Castle Key Insurance Co.",
+      "jun2022": 1314,
+      "sep2026": 1596,
+      "chg2526": -9.0,
+      "chg2226": 21.5
+    },
+    {
+      "insurer": "Centauri Specialty Insurance Co.",
+      "jun2022": 1185,
+      "sep2026": 1868,
+      "chg2526": -3.8,
+      "chg2226": 57.7
+    },
+    {
+      "insurer": "Citizens Property Insurance Corporation",
+      "jun2022": 1301,
+      "sep2026": 855,
+      "chg2526": -37.5,
+      "chg2226": -34.3
+    },
+    {
+      "insurer": "Cypress Property & Casualty Insurance Co.",
+      "jun2022": 1071,
+      "sep2026": 1719,
+      "chg2526": -6.3,
+      "chg2226": 60.4
+    },
+    {
+      "insurer": "Edison Insurance Co.",
+      "jun2022": 1385,
+      "sep2026": 1800,
+      "chg2526": -9.4,
+      "chg2226": 30.0
+    },
+    {
+      "insurer": "Farmers Casualty Insurance Co.",
+      "jun2022": 181,
+      "sep2026": 2095,
+      "chg2526": 5.6,
+      "chg2226": 1057.0
+    },
+    {
+      "insurer": "Federal Insurance Co.",
+      "jun2022": 6080,
+      "sep2026": 11282,
+      "chg2526": 2.0,
+      "chg2226": 86.0
+    },
+    {
+      "insurer": "First Floridian Auto and Home Insurance Co.",
+      "jun2022": 892,
+      "sep2026": 1242,
+      "chg2526": 3.5,
+      "chg2226": 39.3
+    },
+    {
+      "insurer": "First Liberty Insurance Corporation (The)",
+      "jun2022": 1182,
+      "sep2026": 1723,
+      "chg2526": 0.4,
+      "chg2226": 46.0
+    },
+    {
+      "insurer": "First Protective Insurance Co.",
+      "jun2022": 1615,
+      "sep2026": 1841,
+      "chg2526": -2.6,
+      "chg2226": 14.0
+    },
+    {
+      "insurer": "Florida Family Insurance Co.",
+      "jun2022": 942,
+      "sep2026": 1315,
+      "chg2526": -2.3,
+      "chg2226": 39.6
+    },
+    {
+      "insurer": "Florida Farm Bureau Casualty Insurance Co.",
+      "jun2022": 1121,
+      "sep2026": 1878,
+      "chg2526": 11.3,
+      "chg2226": 67.6
+    },
+    {
+      "insurer": "Florida Peninsula Insurance Co.",
+      "jun2022": 1660,
+      "sep2026": 2158,
+      "chg2526": -7.2,
+      "chg2226": 30.0
+    },
+    {
+      "insurer": "Garrison Property and Casualty Insurance Co.",
+      "jun2022": 1405,
+      "sep2026": 2225,
+      "chg2526": 1.1,
+      "chg2226": 58.0
+    },
+    {
+      "insurer": "Great Northern Insurance Co.",
+      "jun2022": 8092,
+      "sep2026": 17106,
+      "chg2526": 7.7,
+      "chg2226": 111.0
+    },
+    {
+      "insurer": "Hartford Casualty Insurance Co.",
+      "jun2022": 1637,
+      "sep2026": 1453,
+      "chg2526": 0.4,
+      "chg2226": -11.0
+    },
+    {
+      "insurer": "Hartford Fire Insurance Co.",
+      "jun2022": 517,
+      "sep2026": 703,
+      "chg2526": 5.6,
+      "chg2226": 36.0
+    },
+    {
+      "insurer": "Hartford Insurance Co. of the Midwest",
+      "jun2022": 1342,
+      "sep2026": 2448,
+      "chg2526": 4.5,
+      "chg2226": 82.0
+    },
+    {
+      "insurer": "Hartford Underwriters Insurance Co.",
+      "jun2022": 4239,
+      "sep2026": 6232,
+      "chg2526": 7.6,
+      "chg2226": 47.0
+    },
+    {
+      "insurer": "Heritage Property & Casualty Insurance Co.",
+      "jun2022": 1055,
+      "sep2026": 1419,
+      "chg2526": -0.5,
+      "chg2226": 34.5
+    },
+    {
+      "insurer": "Homeowners Choice Property & Casualty Insurance Co., Inc.",
+      "jun2022": 1327,
+      "sep2026": 1930,
+      "chg2526": 1.2,
+      "chg2226": 45.5
+    },
+    {
+      "insurer": "Homesite Insurance Co.",
+      "jun2022": 858,
+      "sep2026": 1186,
+      "chg2526": 9.6,
+      "chg2226": 38.0
+    },
+    {
+      "insurer": "Kin Interinsurance Network",
+      "jun2022": 1080,
+      "sep2026": 1840,
+      "chg2526": -3.4,
+      "chg2226": 70.4
+    },
+    {
+      "insurer": "Liberty Mutual Fire Insurance Co.",
+      "jun2022": 1112,
+      "sep2026": 1590,
+      "chg2526": 2.2,
+      "chg2226": 43.0
+    },
+    {
+      "insurer": "Manatee Insurance Exchange",
+      "jun2022": null,
+      "sep2026": 2161,
+      "chg2526": 0.0,
+      "chg2226": null
+    },
+    {
+      "insurer": "Monarch National Insurance Co.",
+      "jun2022": 1771,
+      "sep2026": 2376,
+      "chg2526": -2.6,
+      "chg2226": 34.1
+    },
+    {
+      "insurer": "Nationwide Mutual Insurance Co.",
+      "jun2022": 947,
+      "sep2026": 1222,
+      "chg2526": 6.4,
+      "chg2226": 29.0
+    },
+    {
+      "insurer": "Olympus Insurance Co.",
+      "jun2022": 2449,
+      "sep2026": 3050,
+      "chg2526": -7.0,
+      "chg2226": 24.5
+    },
+    {
+      "insurer": "Orange Insurance Exchange",
+      "jun2022": null,
+      "sep2026": 1688,
+      "chg2526": -10.5,
+      "chg2226": null
+    },
+    {
+      "insurer": "Pacific Indemnity Co.",
+      "jun2022": 7096,
+      "sep2026": 11365,
+      "chg2526": -20.7,
+      "chg2226": 60.0
+    },
+    {
+      "insurer": "Privilege Underwriters Reciprocal Exchange",
+      "jun2022": 10558,
+      "sep2026": 17784,
+      "chg2526": 3.8,
+      "chg2226": 68.0
+    },
+    {
+      "insurer": "Safe Harbor Insurance Co.",
+      "jun2022": 1294,
+      "sep2026": 1650,
+      "chg2526": -5.9,
+      "chg2226": 27.5
+    },
+    {
+      "insurer": "Safepoint Insurance Co.",
+      "jun2022": 1100,
+      "sep2026": 1796,
+      "chg2526": 8.3,
+      "chg2226": 63.2
+    },
+    {
+      "insurer": "Security First Insurance Co.",
+      "jun2022": 969,
+      "sep2026": 1301,
+      "chg2526": -7.9,
+      "chg2226": 34.2
+    },
+    {
+      "insurer": "Slide Insurance Co.",
+      "jun2022": 1608,
+      "sep2026": 1663,
+      "chg2526": -8.1,
+      "chg2226": 3.4
+    },
+    {
+      "insurer": "Southern Oak Insurance Co.",
+      "jun2022": 1090,
+      "sep2026": 1157,
+      "chg2526": -12.2,
+      "chg2226": 6.1
+    },
+    {
+      "insurer": "Southern-Owners Insurance Co.",
+      "jun2022": 677,
+      "sep2026": 993,
+      "chg2526": 9.6,
+      "chg2226": 47.0
+    },
+    {
+      "insurer": "Spinnaker Insurance Co.",
+      "jun2022": 1134,
+      "sep2026": 1777,
+      "chg2526": -4.7,
+      "chg2226": 57.0
+    },
+    {
+      "insurer": "Stand Insurance Exchange",
+      "jun2022": null,
+      "sep2026": 880,
+      "chg2526": null,
+      "chg2226": null
+    },
+    {
+      "insurer": "State Farm Florida Insurance Co.",
+      "jun2022": 1067,
+      "sep2026": 1391,
+      "chg2526": 5.2,
+      "chg2226": 30.4
+    },
+    {
+      "insurer": "Stillwater Property and Casualty Insurance Co.",
+      "jun2022": 880,
+      "sep2026": 1140,
+      "chg2526": -0.1,
+      "chg2226": 30.0
+    },
+    {
+      "insurer": "The Cincinnati Insurance Co.",
+      "jun2022": 1909,
+      "sep2026": 4512,
+      "chg2526": 5.5,
+      "chg2226": 136.0
+    },
+    {
+      "insurer": "Tower Hill Insurance Exchange",
+      "jun2022": 1970,
+      "sep2026": 2098,
+      "chg2526": 12.5,
+      "chg2226": 6.5
+    },
+    {
+      "insurer": "United Services Automobile Association",
+      "jun2022": 1432,
+      "sep2026": 2128,
+      "chg2526": 2.2,
+      "chg2226": 49.0
+    },
+    {
+      "insurer": "Universal North America/One Alliance North America",
+      "jun2022": 1484,
+      "sep2026": 2099,
+      "chg2526": -4.1,
+      "chg2226": 42.0
+    },
+    {
+      "insurer": "Universal Property & Casualty Insurance Co.",
+      "jun2022": 1167,
+      "sep2026": 1433,
+      "chg2526": 4.1,
+      "chg2226": 22.7
+    },
+    {
+      "insurer": "US Coastal Property & Casualty Insurance Co.",
+      "jun2022": 1354,
+      "sep2026": 1656,
+      "chg2526": -7.4,
+      "chg2226": 22.0
+    },
+    {
+      "insurer": "USAA Casualty Insurance Co.",
+      "jun2022": 1551,
+      "sep2026": 2286,
+      "chg2526": 2.2,
+      "chg2226": 47.0
+    },
+    {
+      "insurer": "USAA General Indemnity Co.",
+      "jun2022": 1314,
+      "sep2026": 1921,
+      "chg2526": 0.8,
+      "chg2226": 46.0
+    },
+    {
+      "insurer": "Vault Reciprocal Exchange",
+      "jun2022": 22627,
+      "sep2026": 14669,
+      "chg2526": 16.3,
+      "chg2226": -35.0
+    }
+  ]
+};
+
+(function () {
+    "use strict";
+
+    const DATASETS = window.FL_INSURER_DATA || { homes: [], condos: [] };
+    const HOMES_MAP = new Map(DATASETS.homes.map(d => [d.insurer, d]));
+    const CONDOS_MAP = new Map(DATASETS.condos.map(d => [d.insurer, d]));
+
+    const state = {
+        policyType: "homes", // "homes" | "condos"
+        sortCol: "insurer",  // "insurer" | "jun2022" | "sep2026" | "chg2526" | "chg2226"
+        sortDir: "asc",      // "asc" | "desc"
+        searchQuery: "",
+        selectedInsurer: null
+    };
+
+    // DOM references
+    const cardBox = document.getElementById("main-card");
+    const cardTitle = document.getElementById("card-title");
+    const policyBtns = document.querySelectorAll(".policy-btn");
+    const searchInput = document.getElementById("insurer-search");
+    const searchClear = document.getElementById("search-clear");
+    const tableCount = document.getElementById("table-count");
+    const tableBody = document.getElementById("table-body");
+    const tableHeaders = document.querySelectorAll(".data-table thead th");
+    const inspectorCard = document.getElementById("inspector-card");
+    const inspectorTitle = document.getElementById("inspector-title");
+    const inspectorCompare = document.getElementById("inspector-compare");
+    const inspectorClose = document.getElementById("inspector-close");
+
+    let pymChild = null;
+
+    // ------------------------------------------------------------
+    // WordPress VIP / dfm-iframe / Pym.js Auto-Resize Integration
+    // ------------------------------------------------------------
+    function notifyFrameHeight() {
+        const height = Math.ceil(document.documentElement.scrollHeight);
+
+        if (pymChild && typeof pymChild.sendHeight === "function") {
+            pymChild.sendHeight();
+        }
+
+        if (window.parent && window.parent !== window) {
+            try {
+                window.parent.postMessage({ type: "embed-size", height: height }, "*");
+                window.parent.postMessage({ sentinel: "amp", type: "embed-size", height: height }, "*");
+                window.parent.postMessage(JSON.stringify({ dfmIframeHeight: height, height: height }), "*");
+            } catch (err) {
+                // Ignore cross-origin frame restrictions
+            }
+        }
+    }
+
+    function initIframeResizer() {
+        if (window.pym && typeof window.pym.Child === "function") {
+            pymChild = new window.pym.Child({ polling: 300 });
+        }
+        if (typeof ResizeObserver !== "undefined") {
+            const ro = new ResizeObserver(() => notifyFrameHeight());
+            ro.observe(document.body);
+        }
+        window.addEventListener("load", notifyFrameHeight);
+        window.addEventListener("resize", notifyFrameHeight);
+    }
+
+    // ------------------------------------------------------------
+    // Formatting Helpers
+    // ------------------------------------------------------------
+    function formatDollar(val) {
+        if (val === null || val === undefined) return '<span class="val-na">&mdash;</span>';
+        return "$" + Math.round(val).toLocaleString("en-US");
+    }
+
+    function formatDollarPlain(val) {
+        if (val === null || val === undefined) return "—";
+        return "$" + Math.round(val).toLocaleString("en-US");
+    }
+
+    function formatPctPlain(val) {
+        if (val === null || val === undefined) return "—";
+        const num = Number(val);
+        const sign = num > 0 ? "+" : "";
+        return sign + num.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "%";
+    }
+
+    function formatPctPill(val) {
+        if (val === null || val === undefined) {
+            return '<span class="val-na">&mdash;</span>';
+        }
+        const num = Number(val);
+        let cls = "chg-flat";
+        if (num >= 50) {
+            cls = "chg-up-high";
+        } else if (num > 0) {
+            cls = "chg-up";
+        } else if (num < 0) {
+            cls = "chg-down";
+        }
+        return `<span class="chg-pill ${cls}">${formatPctPlain(num)}</span>`;
+    }
+
+    function escapeHtml(str) {
+        return String(str)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+    }
+
+    // ------------------------------------------------------------
+    // Inspector Comparison Card (Single-Family vs. Condo Units)
+    // ------------------------------------------------------------
+    function updateInspectorCard() {
+        if (!state.selectedInsurer) {
+            inspectorCard.classList.remove("open");
+            notifyFrameHeight();
+            return;
+        }
+
+        const name = state.selectedInsurer;
+        const hRec = HOMES_MAP.get(name);
+        const cRec = CONDOS_MAP.get(name);
+
+        if (!hRec && !cRec) {
+            inspectorCard.classList.remove("open");
+            notifyFrameHeight();
+            return;
+        }
+
+        inspectorTitle.textContent = name;
+
+        const renderPanel = (title, rec, activeClass) => {
+            if (!rec) {
+                return `
+                    <div class="inspector-panel">
+                        <div class="inspector-panel-title">${title}</div>
+                        <p class="inspector-none">No policies reported in this category.</p>
+                    </div>
+                `;
+            }
+            return `
+                <div class="inspector-panel ${activeClass}">
+                    <div class="inspector-panel-title">${title}</div>
+                    <div class="inspector-kv">
+                        <span>June 2022 avg.</span><span>${formatDollarPlain(rec.jun2022)}</span>
+                        <span>Sept. 2026 avg.</span><span>${formatDollarPlain(rec.sep2026)}</span>
+                        <span>2025-2026 change</span><span>${formatPctPlain(rec.chg2526)}</span>
+                        <span>2022-2026 change</span><span>${formatPctPlain(rec.chg2226)}</span>
+                    </div>
+                </div>
+            `;
+        };
+
+        inspectorCompare.innerHTML =
+            renderPanel("Single-family homes", hRec, state.policyType === "homes" ? "active-panel-homes" : "") +
+            renderPanel("Condo units", cRec, state.policyType === "condos" ? "active-panel-condos" : "");
+
+        inspectorCard.classList.add("open");
+        notifyFrameHeight();
+    }
+
+    // ------------------------------------------------------------
+    // Table Rendering & Null-Safe Sorting
+    // ------------------------------------------------------------
+    function renderTable() {
+        const list = DATASETS[state.policyType] || [];
+        const totalCount = list.length;
+        const q = state.searchQuery.trim().toLowerCase();
+
+        cardBox.classList.toggle("condos-mode", state.policyType === "condos");
+        cardTitle.textContent = state.policyType === "homes"
+            ? "Average single-family home premiums by insurer"
+            : "Average condo unit premiums by insurer";
+
+        const filtered = list.filter(d => !q || d.insurer.toLowerCase().includes(q));
+
+        // Sort while keeping null ("—") values pinned to the bottom regardless of asc/desc
+        filtered.sort((a, b) => {
+            const col = state.sortCol;
+            if (col === "insurer") {
+                const cmp = a.insurer.localeCompare(b.insurer);
+                return state.sortDir === "asc" ? cmp : -cmp;
+            }
+
+            const va = a[col];
+            const vb = b[col];
+            const aNull = va === null || va === undefined;
+            const bNull = vb === null || vb === undefined;
+
+            if (aNull && bNull) return a.insurer.localeCompare(b.insurer);
+            if (aNull) return 1;
+            if (bNull) return -1;
+
+            let diff = va - vb;
+            if (diff === 0) return a.insurer.localeCompare(b.insurer);
+            return state.sortDir === "asc" ? diff : -diff;
+        });
+
+        const typeLabel = state.policyType === "homes" ? "single-family home insurers" : "condo unit insurers";
+        tableCount.textContent = filtered.length === totalCount
+            ? `Showing all ${totalCount} ${typeLabel}`
+            : `Showing ${filtered.length} of ${totalCount} ${typeLabel} matching "${state.searchQuery.trim()}"`;
+
+        // Update column header sort indicators
+        tableHeaders.forEach(th => {
+            const col = th.getAttribute("data-col");
+            const isSorted = col === state.sortCol;
+            th.classList.toggle("sorted", isSorted);
+            th.setAttribute("aria-sort", isSorted ? (state.sortDir === "asc" ? "ascending" : "descending") : "none");
+            const arrow = th.querySelector(".sort-arrow");
+            if (arrow) {
+                arrow.textContent = isSorted ? (state.sortDir === "asc" ? "▲" : "▼") : "↕";
+            }
+        });
+
+        if (filtered.length === 0) {
+            tableBody.innerHTML = `<tr><td colspan="5" class="empty-state">No insurer matches "${escapeHtml(state.searchQuery.trim())}".</td></tr>`;
+            notifyFrameHeight();
+            return;
+        }
+
+        tableBody.innerHTML = filtered.map(d => {
+            const isSelected = d.insurer === state.selectedInsurer;
+            return `
+                <tr class="${isSelected ? "row-selected" : ""}" data-insurer="${escapeHtml(d.insurer)}">
+                    <td>${escapeHtml(d.insurer)}</td>
+                    <td>${formatDollar(d.jun2022)}</td>
+                    <td>${formatDollar(d.sep2026)}</td>
+                    <td>${formatPctPill(d.chg2526)}</td>
+                    <td>${formatPctPill(d.chg2226)}</td>
+                </tr>
+            `;
+        }).join("");
+
+        tableBody.querySelectorAll("tr[data-insurer]").forEach(tr => {
+            tr.addEventListener("click", () => {
+                const ins = tr.getAttribute("data-insurer");
+                state.selectedInsurer = state.selectedInsurer === ins ? null : ins;
+                renderTable();
+                updateInspectorCard();
+            });
+        });
+
+        notifyFrameHeight();
+    }
+
+    // ------------------------------------------------------------
+    // Event Listeners
+    // ------------------------------------------------------------
+    policyBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+            const nextType = btn.getAttribute("data-type");
+            if (nextType === state.policyType) return;
+            state.policyType = nextType;
+
+            policyBtns.forEach(b => {
+                const active = b.getAttribute("data-type") === state.policyType;
+                b.classList.toggle("active", active);
+                b.setAttribute("aria-selected", active ? "true" : "false");
+            });
+
+            renderTable();
+            updateInspectorCard();
+        });
+    });
+
+    tableHeaders.forEach(th => {
+        th.addEventListener("click", () => {
+            const col = th.getAttribute("data-col");
+            if (state.sortCol === col) {
+                state.sortDir = state.sortDir === "asc" ? "desc" : "asc";
+            } else {
+                state.sortCol = col;
+                state.sortDir = col === "insurer" ? "asc" : "desc";
+            }
+            renderTable();
+        });
+    });
+
+    searchInput.addEventListener("input", e => {
+        state.searchQuery = e.target.value;
+        searchClear.classList.toggle("visible", state.searchQuery.length > 0);
+        renderTable();
+    });
+
+    searchClear.addEventListener("click", () => {
+        state.searchQuery = "";
+        searchInput.value = "";
+        searchClear.classList.remove("visible");
+        renderTable();
+        searchInput.focus();
+    });
+
+    inspectorClose.addEventListener("click", () => {
+        state.selectedInsurer = null;
+        renderTable();
+        updateInspectorCard();
+    });
+
+    // Initialize
+    renderTable();
+    initIframeResizer();
+})();
+</script>
+</body>
+</html>
