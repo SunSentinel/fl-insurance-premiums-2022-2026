@@ -8,14 +8,16 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
     <style>
-/* Styles aligned with South Florida Sun Sentinel / Orlando Sentinel property insurance series */
+/* Clean white/transparent Datawrapper-aligned theme, inset from article column */
 :root {
-    --text-color: #333333;
-    --note-color: #777777;
-    --bg-color: #F4F1EA;
-    --doc-bg: #ffffff;
-    --doc-border: #e0e0e0;
-    --border-warm: #dcd8ce;
+    --text-color: #222222;
+    --note-color: #656565;
+    --bg-color: transparent;
+    --surface-bg: #ffffff;
+    --subtle-bg: #f5f6f8;
+    --doc-border: #e2e5e9;
+    --rule-strong: #222222;
+    --rule-light: #d8dce0;
     --highlight: #C8102E;
     --highlight-dark: #8E0B20;
     --pct-accent: #1D5C63;
@@ -28,40 +30,46 @@
 
 html, body {
     font-family: 'Archivo', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background-color: var(--bg-color);
+    background-color: transparent;
     color: var(--text-color);
     margin: 0;
     padding: 0;
     -webkit-font-smoothing: antialiased;
 }
 
+/* Vertical space above and below to separate from article body copy */
 body {
-    padding: 20px 16px 24px 16px;
+    padding: 28px 0 32px 0;
 }
 
+/* Inset slightly from 100% article width and framed with clean editorial rules */
 .graphic-container {
-    max-width: 700px;
+    width: calc(100% - 48px);
+    max-width: 640px;
     margin: 0 auto;
-    background-color: var(--bg-color);
+    background-color: transparent;
+    border-top: 2px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule-light);
+    padding: 22px 0 20px 0;
 }
 
 .headline {
     font-family: 'Archivo', sans-serif;
-    font-size: 26px;
+    font-size: 24px;
     font-weight: 900;
     color: #000000;
-    margin: 0 0 14px 0;
+    margin: 0 0 12px 0;
     line-height: 1.2;
 }
 
 .intro {
     font-family: 'Archivo', sans-serif;
-    font-size: 16px;
-    line-height: 1.6;
+    font-size: 15.5px;
+    line-height: 1.58;
     font-weight: 400;
-    color: var(--text-color);
+    color: #333333;
     letter-spacing: -0.01em;
-    margin: 0 0 22px 0;
+    margin: 0 0 20px 0;
 }
 
 /* Controls & Toggles */
@@ -69,7 +77,7 @@ body {
     display: flex;
     flex-direction: column;
     gap: 12px;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
 }
 
 .controls-row {
@@ -81,9 +89,9 @@ body {
 }
 
 .control-group-label {
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 700;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: #555555;
     margin-bottom: 5px;
@@ -93,20 +101,20 @@ body {
 /* Display Mode Switcher (Map vs Table) */
 .mode-toggle {
     display: inline-flex;
-    background: #E7E2D8;
+    background: var(--subtle-bg);
     padding: 3px;
     border-radius: 3px;
-    border: 1px solid #d4cfc3;
+    border: 1px solid var(--doc-border);
 }
 
 .mode-btn {
     font-family: 'Archivo', sans-serif;
     font-size: 13px;
     font-weight: 700;
-    color: #444444;
+    color: #555555;
     background: transparent;
     border: none;
-    padding: 7px 14px;
+    padding: 6px 13px;
     border-radius: 2px;
     cursor: pointer;
     display: inline-flex;
@@ -120,9 +128,9 @@ body {
 }
 
 .mode-btn.active {
-    background: var(--doc-bg);
+    background: var(--surface-bg);
     color: #000000;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.10);
 }
 
 .mode-btn svg {
@@ -144,9 +152,9 @@ body {
     font-size: 13px;
     font-weight: 700;
     color: #333333;
-    background-color: var(--doc-bg);
-    border: 1px solid #cfcac0;
-    border-top: 3px solid #ccc;
+    background-color: var(--surface-bg);
+    border: 1px solid #d4d8dd;
+    border-top: 3px solid #cfd4da;
     padding: 9px 8px;
     border-radius: 2px;
     cursor: pointer;
@@ -156,8 +164,8 @@ body {
 }
 
 .metric-btn:hover {
-    border-color: #999;
-    background-color: #fafafa;
+    border-color: #9aa0a6;
+    background-color: #f9fafb;
 }
 
 .metric-btn.active[data-ramp="dollar"] {
@@ -165,7 +173,7 @@ body {
     border-top: 3px solid var(--highlight);
     background-color: #FFF8F8;
     color: var(--highlight-dark);
-    box-shadow: 0 2px 6px rgba(200, 16, 46, 0.10);
+    box-shadow: 0 1px 4px rgba(200, 16, 46, 0.08);
 }
 
 .metric-btn.active[data-ramp="percent"] {
@@ -173,7 +181,7 @@ body {
     border-top: 3px solid var(--pct-accent);
     background-color: #F4FAFA;
     color: var(--pct-accent-dark);
-    box-shadow: 0 2px 6px rgba(29, 92, 99, 0.12);
+    box-shadow: 0 1px 4px rgba(29, 92, 99, 0.10);
 }
 
 /* Search / Quick County Jump Box */
@@ -186,12 +194,12 @@ body {
 .search-input {
     width: 100%;
     font-family: 'Archivo', sans-serif;
-    font-size: 14px;
+    font-size: 13.5px;
     color: #222222;
-    background-color: var(--doc-bg);
-    border: 1px solid #cfcac0;
+    background-color: var(--surface-bg);
+    border: 1px solid #d4d8dd;
     border-radius: 2px;
-    padding: 8px 30px 8px 30px;
+    padding: 7.5px 30px 7.5px 30px;
     outline: none;
     transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
@@ -236,9 +244,9 @@ body {
     top: calc(100% + 3px);
     left: 0;
     right: 0;
-    background: var(--doc-bg);
-    border: 1px solid #ccc;
-    box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+    background: var(--surface-bg);
+    border: 1px solid #cccccc;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
     border-radius: 2px;
     max-height: 210px;
     overflow-y: auto;
@@ -260,7 +268,7 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid #f0eee9;
+    border-bottom: 1px solid #f0f2f4;
 }
 
 .search-suggestions li:last-child {
@@ -269,24 +277,24 @@ body {
 
 .search-suggestions li:hover,
 .search-suggestions li.highlighted {
-    background-color: #F4F1EA;
+    background-color: var(--subtle-bg);
     font-weight: 700;
 }
 
 .search-suggestions .sug-val {
     font-size: 12.5px;
-    color: #666;
+    color: #666666;
     font-variant-numeric: tabular-nums;
 }
 
-/* Main Document Card (matches .document-box from reference index.html) */
+/* Main Visualization Frame (flat, clean Datawrapper-compatible stage) */
 .document-box {
-    background-color: var(--doc-bg);
+    background-color: var(--surface-bg);
     border: 1px solid var(--doc-border);
     border-top: 3px solid var(--highlight);
-    box-shadow: 3px 5px 15px rgba(0, 0, 0, 0.08);
-    padding: 18px 20px 20px 20px;
-    margin-bottom: 18px;
+    box-shadow: none;
+    padding: 16px 18px 16px 18px;
+    margin-bottom: 0;
     border-radius: 2px;
     position: relative;
     transition: border-top-color 0.2s ease;
@@ -305,7 +313,7 @@ body {
     gap: 10px;
     margin-bottom: 12px;
     padding-bottom: 12px;
-    border-bottom: 1px solid #efede8;
+    border-bottom: 1px solid #eceef1;
 }
 
 .legend-title-wrap {
@@ -313,10 +321,10 @@ body {
 }
 
 .legend-title {
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.05em;
     color: #111111;
     margin: 0;
 }
@@ -330,7 +338,7 @@ body {
     height: 11px;
     width: 100%;
     border-radius: 2px;
-    border: 1px solid rgba(0, 0, 0, 0.12);
+    border: 1px solid rgba(0, 0, 0, 0.14);
     margin-bottom: 5px;
 }
 
@@ -364,7 +372,7 @@ body {
 
 .county-path {
     stroke: #ffffff;
-    stroke-width: 0.75px;
+    stroke-width: 0.8px;
     vector-effect: non-scaling-stroke;
     cursor: pointer;
     transition: fill 0.32s ease, opacity 0.2s ease;
@@ -384,10 +392,11 @@ body {
     opacity: 0.32;
 }
 
+/* Slightly crisper outer coastline so pale counties stand out on white */
 .state-outline {
     fill: none;
-    stroke: rgba(0, 0, 0, 0.18);
-    stroke-width: 0.8px;
+    stroke: rgba(0, 0, 0, 0.28);
+    stroke-width: 0.9px;
     vector-effect: non-scaling-stroke;
     pointer-events: none;
 }
@@ -413,9 +422,9 @@ body {
     pointer-events: none;
     z-index: 1000;
     background: rgba(255, 255, 255, 0.98);
-    border: 1px solid #d0ccc2;
+    border: 1px solid #cfd4da;
     border-top: 3px solid var(--highlight);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
     border-radius: 2px;
     padding: 11px 13px;
     min-width: 225px;
@@ -440,7 +449,7 @@ body {
     color: #000000;
     margin: 0 0 8px 0;
     padding-bottom: 6px;
-    border-bottom: 1px solid #eae6de;
+    border-bottom: 1px solid #eceef1;
     display: flex;
     justify-content: space-between;
     align-items: baseline;
@@ -487,12 +496,12 @@ body {
     color: var(--pct-accent);
 }
 
-/* Mobile / Tap Detail Inspector Card (also shows when a county is searched/pinned) */
+/* Mobile / Tap Detail Inspector Card */
 .inspector-card {
     display: none;
     margin-top: 14px;
-    background-color: #FAF8F4;
-    border: 1px solid #dcd8ce;
+    background-color: var(--subtle-bg);
+    border: 1px solid var(--doc-border);
     border-left: 4px solid var(--highlight);
     padding: 12px 14px;
     border-radius: 2px;
@@ -521,20 +530,20 @@ body {
 }
 
 .inspector-close {
-    background: none;
-    border: 1px solid #ccc;
+    background: #ffffff;
+    border: 1px solid #cccccc;
     border-radius: 2px;
     font-family: 'Archivo', sans-serif;
     font-size: 11.5px;
     font-weight: 700;
-    color: #444;
+    color: #444444;
     padding: 3px 8px;
     cursor: pointer;
 }
 
 .inspector-close:hover {
-    background: #eee;
-    color: #000;
+    background: #eeeeee;
+    color: #000000;
 }
 
 .inspector-stats {
@@ -545,7 +554,7 @@ body {
 
 .inspector-stat {
     background: #ffffff;
-    border: 1px solid #e6e2d8;
+    border: 1px solid var(--doc-border);
     padding: 7px 8px;
     border-radius: 2px;
 }
@@ -562,7 +571,7 @@ body {
 
 .inspector-stat-label {
     font-size: 11px;
-    color: #666;
+    color: #666666;
     display: block;
     margin-bottom: 2px;
 }
@@ -570,7 +579,7 @@ body {
 .inspector-stat-val {
     font-size: 14px;
     font-weight: 900;
-    color: #111;
+    color: #111111;
     font-variant-numeric: tabular-nums;
 }
 
@@ -601,7 +610,7 @@ body {
     overflow-x: auto;
     max-height: 520px;
     overflow-y: auto;
-    border: 1px solid #e6e2d8;
+    border: 1px solid var(--doc-border);
 }
 
 .data-table {
@@ -616,14 +625,14 @@ body {
     position: sticky;
     top: 0;
     z-index: 5;
-    background: #F4F1EA;
+    background: #f7f8fa;
     color: #111111;
     font-weight: 700;
     font-size: 12px;
     text-transform: uppercase;
     letter-spacing: 0.04em;
     padding: 10px 10px;
-    border-bottom: 2px solid #cfcac0;
+    border-bottom: 2px solid #cfd4da;
     text-align: right;
     cursor: pointer;
     user-select: none;
@@ -636,17 +645,18 @@ body {
 }
 
 .data-table thead th:hover {
-    background: #EAE5DA;
+    background: #eef0f3;
 }
 
 .data-table thead th.sorted {
     color: var(--highlight-dark);
-    background: #EFEAE0;
+    background: #FFF5F6;
     border-bottom-color: var(--highlight);
 }
 
 .document-box.percent-mode .data-table thead th.sorted {
     color: var(--pct-accent-dark);
+    background: #F2F9F9;
     border-bottom-color: var(--pct-accent);
 }
 
@@ -662,16 +672,16 @@ body {
 }
 
 .data-table tbody tr {
-    border-bottom: 1px solid #efede8;
+    border-bottom: 1px solid #eef0f3;
     transition: background-color 0.1s ease;
 }
 
 .data-table tbody tr:nth-child(even) {
-    background-color: #FCFBF9;
+    background-color: #fafbfc;
 }
 
 .data-table tbody tr:hover {
-    background-color: #F4F1EA;
+    background-color: #f1f3f5;
 }
 
 .data-table tbody tr.row-selected {
@@ -711,7 +721,7 @@ body {
 .dw-footer-wrap {
     margin-top: 14px;
     padding-top: 10px;
-    border-top: 1px solid #eae7e0;
+    border-top: 1px solid #eceef1;
     font-family: 'Archivo', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     font-style: normal;
     font-weight: 400;
@@ -742,16 +752,21 @@ body {
 /* Responsive Breakpoints */
 @media (max-width: 620px) {
     body {
-        padding: 14px 12px 18px 12px;
+        padding: 20px 0 24px 0;
+    }
+
+    .graphic-container {
+        width: calc(100% - 20px);
+        padding: 18px 0 16px 0;
     }
 
     .headline {
-        font-size: 22px;
+        font-size: 21px;
     }
 
     .intro {
         font-size: 15px;
-        margin-bottom: 18px;
+        margin-bottom: 16px;
     }
 
     .metric-toggles {
@@ -773,7 +788,7 @@ body {
     }
 
     .document-box {
-        padding: 14px 12px 16px 12px;
+        padding: 14px 12px 14px 12px;
     }
 
     .legend-scale-wrap {
@@ -793,7 +808,6 @@ body {
         padding: 8px 7px;
     }
 }
-
     </style>
 </head>
 <body>
@@ -1487,7 +1501,7 @@ window.FL_INSURANCE_DATA = [
     // 2. Percent change uses a distinct teal-slate sequential ramp scaled to [15, 55]%.
     const DOLLAR_STOPS = ["#FFF5EB", "#FDD0A2", "#F16913", "#C8102E", "#67001F"];
     const PERCENT_STOPS = ["#EDF8FB", "#B2E2E2", "#66C2A4", "#2CA25F", "#005824"];
-    // Refined newsroom teal-petrol ramp for crisp contrast against warm #F4F1EA background:
+    // Refined newsroom teal-petrol ramp for crisp contrast against clean white background:
     const TEAL_STOPS = ["#EBF5F5", "#A8D5D8", "#4EA1A8", "#1D5C63", "#0A2E33"];
 
     const METRICS = {
