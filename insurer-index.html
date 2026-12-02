@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
     <style>
-/* Clean white/transparent Datawrapper-aligned theme, inset from article column */
+/* Clean white/transparent Datawrapper-aligned theme, full article-column width */
 :root {
     --text-color: #222222;
     --note-color: #656565;
@@ -40,14 +40,14 @@ body {
     padding: 28px 0 32px 0;
 }
 
-/* Inset slightly from 100% article width and framed with clean editorial rules */
+/* Full article-column width, framed above and below with clean editorial rules */
 .graphic-container {
-    width: calc(100% - 48px);
-    max-width: 640px;
+    width: 100%;
+    max-width: 700px;
     margin: 0 auto;
     background-color: transparent;
     border-top: 2px solid var(--rule-strong);
-    border-bottom: 1px solid var(--rule-light);
+    border-bottom: 2px solid var(--rule-strong);
     padding: 22px 0 20px 0;
 }
 
@@ -586,7 +586,7 @@ body {
     }
 
     .graphic-container {
-        width: calc(100% - 20px);
+        width: 100%;
         padding: 18px 0 16px 0;
     }
 
